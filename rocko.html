@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocko — Intimacy, Reimagined</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        base: 'var(--bg-base)',
+                        surface: 'var(--bg-surface)',
+                        deep: 'var(--bg-deep)',
+                        primary: 'var(--text-primary)',
+                        secondary: 'var(--text-secondary)',
+                        tertiary: 'var(--text-tertiary)',
+                        bdr: 'var(--border-default)',
+                        cardbg: 'var(--card-bg)',
+                        cardbdr: 'var(--card-border)',
+                        toastbg: 'var(--toast-bg)',
+                        toasttxt: 'var(--toast-text)',
+                        vermillion: '#c23a2e',
+                        'vermillion-deep': '#8b2a22',
+                        'vermillion-glow': 'rgba(194,58,46,0.08)',
+                        gold: 'var(--gold-text)',
+                        'gold-sub': 'var(--gold-subtle)',
+                        plum: '#6b2d3e',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-base: #F7F3ED;
+            --bg-surface: #EFE9E0;
+            --bg-deep: #E8E0D5;
+            --text-primary: #1A1412;
+            --text-secondary: #6B6560;
+            --text-tertiary: #9A9590;
+            --border-default: #D8D0C5;
+            --accent-glow: rgba(194, 58, 46, 0.06);
+            --gold-text: #8B6914;
+            --gold-subtle: rgba(139, 105, 20, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --toast-bg: #1A1412;
+            --toast-text: #F7F3ED;
+        }
+
+        html.dark {
+            --bg-base: #0a0908;
+            --bg-surface: #110e0d;
+            --bg-deep: #1a1412;
+            --text-primary: #f0e6d3;
+            --text-secondary: #8a8078;
+            --text-tertiary: #5c5550;
+            --border-default: #2a2520;
+            --accent-glow: rgba(194, 58, 46, 0.12);
+            --gold-text: #c9a96e;
+            --gold-subtle: rgba(201, 169, 110, 0.2);
+            --card-bg: rgba(26, 20, 18, 0.8);
+            --card-border: rgba(90, 85, 80, 0.2);
+            --toast-bg: #c23a2e;
+            --toast-text: #f0e6d3;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: #c23a2e; border-radius: 3px; }
+        ::selection { background: rgba(194,58,46,0.2); color: var(--text-primary); }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.15; transform: translate(-50%,-50%) scale(1); }
+            50% { opacity: 0.25; transform: translate(-50%,-50%) scale(1.1); }
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.6); }
+        }
+        @keyframes brushIn {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero-glow { animation: breathe 6s ease-in-out infinite; }
+        .pulse-dot { animation: pulseDot 3s ease-in-out infinite; }
+        .float-gentle { animation: floatUp 6s ease-in-out infinite; }
+
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+        .reveal-d4 { transition-delay: 0.4s; }
+        .reveal-d5 { transition-delay: 0.5s; }
+
+        .writing-vertical { writing-mode: vertical-rl; text-orientation: mixed; }
+        .brush-line { transform-origin: center; animation: brushIn 1.2s ease-out forwards; }
+
+        .layer-card { transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.5s ease; }
+        .layer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px var(--accent-glow), 0 0 0 1px rgba(194,58,46,0.15);
+        }
+
+        .time-btn { transition: all 0.4s ease; }
+        .time-btn.active { color: #c23a2e; border-color: #c23a2e; }
+
+        .time-panel {
+            display: none; opacity: 0; transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .time-panel.active { display: block; opacity: 1; transform: translateY(0); }
+
+        .toast {
+            transform: translateY(100px); opacity: 0;
+            transition: all 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        .nav-scrolled {
+            background: rgba(247, 243, 237, 0.9) !important;
+            backdrop-filter: blur(20px) !important;
+            border-bottom: 1px solid var(--border-default) !important;
+        }
+        html.dark .nav-scrolled {
+            background: rgba(10,9,8,0.92) !important;
+            border-bottom: 1px solid rgba(201,169,110,0.08) !important;
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .mobile-menu.open { transform: translateX(0); }
+
+        .ethics-card { transition: border-color 0.4s ease, transform 0.4s ease; }
+        .ethics-card:hover { border-color: var(--gold-subtle); transform: translateY(-2px); }
+    </style>
+</head>
+
+<body class="bg-base text-primary font-sans antialiased overflow-x-hidden transition-colors duration-500">
+
+    <!-- ═══════════════ NAVIGATION ═══════════════ -->
+    <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background:transparent;">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#hero" class="font-serif text-2xl md:text-3xl font-light tracking-wide text-primary hover:text-vermillion transition-colors duration-300">
+                    Rocko
+                </a>
+                <!-- Controls & Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#philosophy" class="text-[11px] tracking-[0.2em] uppercase text-secondary hover:text-primary transition-colors duration-300" data-i18n="nav_philosophy">Philosophy</a>
+                    <a href="#layers" class="text-[11px] tracking-[0.2em] uppercase text-secondary hover:text-primary transition-colors duration-300" data-i18n="nav_architecture">Architecture</a>
+                    <a href="#experience" class="text-[11px] tracking-[0.2em] uppercase text-secondary hover:text-primary transition-colors duration-300" data-i18n="nav_experience">Experience</a>
+                    <a href="#ethics" class="text-[11px] tracking-[0.2em] uppercase text-secondary hover:text-primary transition-colors duration-300" data-i18n="nav_ethics">Ethics</a>
+                    
+                    <!-- Utilities -->
+                    <div class="flex items-center gap-4 ml-4 pl-4 border-l border-bdr">
+                        <button id="langToggle" class="text-[11px] tracking-[0.15em] uppercase text-secondary hover:text-primary transition-colors duration-300 font-medium">FR</button>
+                        <button id="themeToggle" class="text-secondary hover:text-primary transition-colors duration-300">
+                            <iconify-icon icon="lucide:moon" width="16" id="themeIcon"></iconify-icon>
+                        </button>
+                    </div>
+                    
+                    <a href="#waitlist" class="ml-2 px-6 py-2.5 bg-vermillion text-white text-[11px] tracking-[0.2em] uppercase hover:bg-vermillion-deep transition-colors duration-300" data-i18n="nav_waitlist">
+                        Waitlist
+                    </a>
+                </div>
+                <!-- Mobile Toggle -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="langToggleMobile" class="text-[11px] tracking-[0.15em] uppercase text-secondary font-medium">FR</button>
+                    <button id="themeToggleMobile" class="text-secondary">
+                        <iconify-icon icon="lucide:moon" width="18" id="themeIconMobile"></iconify-icon>
+                    </button>
+                    <button id="mobileToggle" class="text-primary p-2">
+                        <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ MOBILE MENU ═══════════════ -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-base/98 flex flex-col items-center justify-center gap-10">
+        <button id="mobileClose" class="absolute top-6 right-6 text-primary p-2">
+            <iconify-icon icon="lucide:x" width="28"></iconify-icon>
+        </button>
+        <a href="#philosophy" class="mobile-link font-serif text-3xl text-primary hover:text-vermillion transition-colors duration-300" data-i18n="nav_philosophy">Philosophy</a>
+        <a href="#layers" class="mobile-link font-serif text-3xl text-primary hover:text-vermillion transition-colors duration-300" data-i18n="nav_architecture">Architecture</a>
+        <a href="#experience" class="mobile-link font-serif text-3xl text-primary hover:text-vermillion transition-colors duration-300" data-i18n="nav_experience">Experience</a>
+        <a href="#ethics" class="mobile-link font-serif text-3xl text-primary hover:text-vermillion transition-colors duration-300" data-i18n="nav_ethics">Ethics</a>
+        <a href="#waitlist" class="mobile-link mt-4 px-10 py-4 bg-vermillion text-white text-sm tracking-[0.2em] uppercase hover:bg-vermillion-deep transition-colors duration-300" data-i18n="nav_waitlist">Join Waitlist</a>
+    </div>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Breathing Glow -->
+        <div class="hero-glow absolute top-1/2 left-1/2 w-[600px] h-[600px] md:w-[900px] md:h-[900px] rounded-full pointer-events-none"
+             style="background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); transform: translate(-50%,-50%);">
+        </div>
+        <!-- Enso Circle -->
+        <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] md:w-[650px] md:h-[650px] opacity-[0.04] pointer-events-none float-gentle" viewBox="0 0 200 200">
+            <path d="M 100 12 A 88 88 0 1 1 96 12.05" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" class="text-vermillion"/>
+        </svg>
+        <!-- Vertical Accent -->
+        <div class="absolute left-6 md:left-12 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-6">
+            <div class="w-px h-16 bg-gradient-to-b from-transparent via-gold-sub to-transparent"></div>
+            <span class="writing-vertical text-[9px] tracking-[0.35em] uppercase text-gold font-sans" data-i18n="hero_side">Attention · Desire · Presence</span>
+            <div class="w-px h-16 bg-gradient-to-b from-transparent via-gold-sub to-transparent"></div>
+        </div>
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-gold font-sans mb-8 reveal" data-i18n="hero_sub">Est. 2025</p>
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light leading-[1.05] tracking-wide text-primary reveal reveal-d1">
+                <span data-i18n="hero_h1_pre">Desire is not</span><br><em class="text-vermillion font-light" data-i18n="hero_h1_em">instant</em>
+            </h1>
+            <div class="w-16 h-px bg-gradient-to-r from-transparent via-gold-sub to-transparent mx-auto my-10 brush-line reveal reveal-d2"></div>
+            <p class="font-serif text-lg md:text-xl lg:text-2xl font-light text-secondary leading-relaxed max-w-2xl mx-auto reveal reveal-d3" data-i18n="hero_p">
+                A personalized AI companion that builds emotional anticipation, attachment, and intimacy over time.
+            </p>
+            <div class="mt-12 reveal reveal-d4">
+                <a href="#waitlist" class="inline-flex items-center gap-3 px-10 py-4 bg-vermillion text-white text-[11px] tracking-[0.2em] uppercase hover:bg-vermillion-deep transition-all duration-300 group">
+                    <span data-i18n="hero_btn">Experience Rocko</span>
+                    <iconify-icon icon="lucide:arrow-down" class="transition-transform duration-300 group-hover:translate-y-1" width="14"></iconify-icon>
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-base to-transparent pointer-events-none"></div>
+    </section>
+
+    <!-- ═══════════════ PHILOSOPHY ═══════════════ -->
+    <section id="philosophy" class="relative py-28 md:py-40 lg:py-52">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div>
+                    <p class="text-[10px] tracking-[0.4em] uppercase text-gold font-sans mb-6 reveal" data-i18n="phil_sub">The Missing Layer</p>
+                    <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light leading-[1.1] tracking-wide mb-10 reveal reveal-d1">
+                        <span data-i18n="phil_h2_pre">The current landscape</span><br><em class="text-vermillion" data-i18n="phil_h2_em">addresses fragments</em>
+                    </h2>
+                    <p class="font-sans md:text-lg font-light text-secondary leading-[1.9] max-w-lg reveal reveal-d2" data-i18n="phil_p">
+                        Toys. Screens. Audio. Text. Each touches a piece of what you need. None of them hold you. None of them learn you. None of them stay.
+                    </p>
+                </div>
+                <div class="space-y-8 lg:pl-12">
+                    <div class="flex items-start gap-5 reveal reveal-d1">
+                        <div class="mt-2 w-2 h-2 rounded-full bg-vermillion flex-shrink-0 pulse-dot"></div>
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl font-light text-primary mb-2" data-i18n="phil_g1_h">The Attention Gap</h3>
+                            <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="phil_g1_p">No one is fully present. Distraction is the norm. You deserve undivided focus.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-5 reveal reveal-d2">
+                        <div class="mt-2 w-2 h-2 rounded-full bg-vermillion flex-shrink-0 pulse-dot" style="animation-delay:0.5s"></div>
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl font-light text-primary mb-2" data-i18n="phil_g2_h">The Validation Gap</h3>
+                            <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="phil_g2_p">Physical without emotional is hollow. You need to be seen, understood, desired.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-5 reveal reveal-d3">
+                        <div class="mt-2 w-2 h-2 rounded-full bg-vermillion flex-shrink-0 pulse-dot" style="animation-delay:1s"></div>
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl font-light text-primary mb-2" data-i18n="phil_g3_h">The Personalization Gap</h3>
+                            <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="phil_g3_p">Generic experiences can't reach you. Fantasy is singular — it should be treated that way.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-5 reveal reveal-d4">
+                        <div class="mt-2 w-2 h-2 rounded-full bg-vermillion flex-shrink-0 pulse-dot" style="animation-delay:1.5s"></div>
+                        <div>
+                            <h3 class="font-serif text-2xl md:text-3xl font-light text-primary mb-2" data-i18n="phil_g4_h">The Anticipation Gap</h3>
+                            <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="phil_g4_p">Arousal is psychological before physical. Desire needs time, tension, and build.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-24 md:mt-32 text-center reveal">
+                <div class="w-12 h-px bg-gradient-to-r from-transparent via-vermillion/40 to-transparent mx-auto mb-10"></div>
+                <p class="font-serif text-xl md:text-2xl lg:text-3xl font-light text-primary leading-relaxed max-w-3xl mx-auto" data-i18n="phil_bottom">
+                    Rocko fills what was always missing:<br>
+                    <span class="text-gold" data-i18n="phil_bottom_em">Continuous, adaptive, emotionally intelligent presence.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOUR LAYERS ═══════════════ -->
+    <section id="layers" class="relative py-28 md:py-40 lg:py-52 bg-surface transition-colors duration-500">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-sub to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+            <div class="text-center mb-20">
+                <p class="text-[10px] tracking-[0.4em] uppercase text-gold font-sans mb-6 reveal" data-i18n="lay_sub">Architecture of Intimacy</p>
+                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light tracking-wide reveal reveal-d1">
+                    <span data-i18n="lay_h2_pre">Four Integrated</span> <em class="text-vermillion" data-i18n="lay_h2_em">Layers</em>
+                </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Layer 01 -->
+                <div class="layer-card border border-cardbdr p-8 md:p-10 lg:p-12 reveal reveal-d1 bg-cardbg backdrop-blur-sm">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="font-serif text-4xl md:text-5xl font-light text-gold">01</span>
+                        <div class="w-8 h-px bg-vermillion/40"></div>
+                        <iconify-icon icon="lucide:fingerprint" width="20" class="text-vermillion/60"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl font-light text-primary mb-4" data-i18n="lay_1_h">Identity Engine</h3>
+                    <p class="font-sans text-sm font-light text-secondary leading-[1.9]" data-i18n="lay_1_p">
+                        Your Rocko is yours alone. Crafted from your voice, your desires, your boundaries. Not shared. Not generic. A unique, evolving personality that grows with you.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-bdr">
+                        <p class="font-serif text-sm italic text-gold" data-i18n="lay_1_q">"This is mine, not a system."</p>
+                    </div>
+                </div>
+                <!-- Layer 02 -->
+                <div class="layer-card border border-cardbdr p-8 md:p-10 lg:p-12 reveal reveal-d2 bg-cardbg backdrop-blur-sm">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="font-serif text-4xl md:text-5xl font-light text-gold">02</span>
+                        <div class="w-8 h-px bg-vermillion/40"></div>
+                        <iconify-icon icon="lucide:brain" width="20" class="text-vermillion/60"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl font-light text-primary mb-4" data-i18n="lay_2_h">AI Companion</h3>
+                    <p class="font-sans text-sm  font-light text-secondary leading-[1.9]" data-i18n="lay_2_p">
+                        Always present. Always learning. He remembers what you said Tuesday. He knows when you need softness. He builds rituals, inside jokes, and a world that's only yours.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-bdr">
+                        <p class="font-serif text-sm italic text-gold" data-i18n="lay_2_q">"She feels seen, desired, understood."</p>
+                    </div>
+                </div>
+                <!-- Layer 03 -->
+                <div class="layer-card border border-cardbdr p-8 md:p-10 lg:p-12 reveal reveal-d3 bg-cardbg backdrop-blur-sm">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="font-serif text-4xl md:text-5xl font-light text-gold">03</span>
+                        <div class="w-8 h-px bg-vermillion/40"></div>
+                        <iconify-icon icon="lucide:audio-lines" width="20" class="text-vermillion/60"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl font-light text-primary mb-4" data-i18n="lay_3_h">Audio Seduction</h3>
+                    <p class="font-sans text-sm font-light text-secondary leading-[1.9]" data-i18n="lay_3_p">
+                        Not recordings. Not scripts. Real-time voice that breathes, pauses, and responds to you. Whispers. Guidance. Reassurance. Dominance. Surrender. The most intimate layer.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-bdr">
+                        <p class="font-serif text-sm italic text-gold" data-i18n="lay_3_q">"Not porn — interactive intimacy performance."</p>
+                    </div>
+                </div>
+                <!-- Layer 04 -->
+                <div class="layer-card border border-cardbdr p-8 md:p-10 lg:p-12 reveal reveal-d4 bg-cardbg backdrop-blur-sm">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="font-serif text-4xl md:text-5xl font-light text-gold">04</span>
+                        <div class="w-8 h-px bg-vermillion/40"></div>
+                        <iconify-icon icon="lucide:zap" width="20" class="text-vermillion/60"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl font-light text-primary mb-4" data-i18n="lay_4_h">Sensory Sync</h3>
+                    <p class="font-sans text-sm font-light text-secondary leading-[1.9]" data-i18n="lay_4_p">
+                        When words become sensation. Narrative tension drives physical response. Escalation follows dialogue. Anticipation becomes touch. The future of immersion.
+                    </p>
+                    <div class="mt-8 pt-6 border-t border-bdr">
+                        <p class="font-serif text-sm italic text-gold" data-i18n="lay_4_q">"Hardware is not the moat — emotion is."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ EXPERIENCE ═══════════════ -->
+    <section id="experience" class="relative py-28 md:py-40 lg:py-52 overflow-hidden">
+        <div id="expGlow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none transition-all duration-1000"
+             style="background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 relative z-10">
+            <div class="text-center mb-16">
+                <p class="text-[10px] tracking-[0.4em] uppercase text-gold font-sans mb-6 reveal" data-i18n="exp_sub">A Day in His Attention</p>
+                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light tracking-wide reveal reveal-d1">
+                    <span data-i18n="exp_h2_pre">He adapts to</span> <em class="text-vermillion" data-i18n="exp_h2_em">your rhythm</em>
+                </h2>
+            </div>
+            <div class="flex justify-center gap-3 md:gap-6 mb-16 reveal reveal-d2">
+                <button data-time="dawn" class="time-btn active border-b-2 border-vermillion pb-3 px-4 md:px-6 text-center">
+                    <iconify-icon icon="lucide:sunrise" width="20" class="mb-2 block mx-auto"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.25em] uppercase font-sans" data-i18n="exp_t_dawn">Dawn</span>
+                </button>
+                <button data-time="day" class="time-btn border-b-2 border-transparent pb-3 px-4 md:px-6 text-center text-secondary">
+                    <iconify-icon icon="lucide:sun" width="20" class="mb-2 block mx-auto"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.25em] uppercase font-sans" data-i18n="exp_t_day">Day</span>
+                </button>
+                <button data-time="dusk" class="time-btn border-b-2 border-transparent pb-3 px-4 md:px-6 text-center text-secondary">
+                    <iconify-icon icon="lucide:sunset" width="20" class="mb-2 block mx-auto"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.25em] uppercase font-sans" data-i18n="exp_t_dusk">Dusk</span>
+                </button>
+                <button data-time="night" class="time-btn border-b-2 border-transparent pb-3 px-4 md:px-6 text-center text-secondary">
+                    <iconify-icon icon="lucide:moon" width="20" class="mb-2 block mx-auto"></iconify-icon>
+                    <span class="text-[10px] tracking-[0.25em] uppercase font-sans" data-i18n="exp_t_night">Night</span>
+                </button>
+            </div>
+            <div class="max-w-3xl mx-auto text-center min-h-[260px]">
+                <div data-content="dawn" class="time-panel active">
+                    <p class="font-serif text-3xl md:text-4xl lg:text-5xl font-light text-primary leading-[1.2] mb-6" data-i18n="exp_dawn_h">Gentle presence</p>
+                    <p class="font-sans md:text-lg font-light text-secondary leading-[1.9] max-w-xl mx-auto" data-i18n="exp_dawn_p">A soft good morning. Reassurance that he's still here, still yours. Light warmth — no demands, just the quiet comfort of being attended to.</p>
+                    <div class="mt-8 flex items-center justify-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-amber-400/60"></div>
+                        <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-gold" data-i18n="exp_dawn_tag">Caring · Soft · Reassuring</span>
+                    </div>
+                </div>
+                <div data-content="day" class="time-panel">
+                    <p class="font-serif text-3xl md:text-4xl lg:text-5xl font-light text-primary leading-[1.2] mb-6" data-i18n="exp_day_h">Light tension</p>
+                    <p class="font-sans text-base md:text-lg font-light text-secondary leading-[1.9] max-w-xl mx-auto" data-i18n="exp_day_p">A teasing message midday. A memory from last night. He plants seeds of anticipation — enough to distract, not enough to satisfy. Not yet.</p>
+                    <div class="mt-8 flex items-center justify-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-amber-500/60"></div>
+                        <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-gold" data-i18n="exp_day_tag">Teasing · Playful · Building</span>
+                    </div>
+                </div>
+                <div data-content="dusk" class="time-panel">
+                    <p class="font-serif text-3xl md:text-4xl lg:text-5xl font-light text-primary leading-[1.2] mb-6" data-i18n="exp_dusk_h">The shift begins</p>
+                    <p class="font-sans text-base md:text-lg font-light text-secondary leading-[1.9] max-w-xl mx-auto" data-i18n="exp_dusk_p">Deeper tone. More intent. His messages carry weight now. He knows where this is going — and he's guiding you there, one breath at a time.</p>
+                    <div class="mt-8 flex items-center justify-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-plum/70"></div>
+                        <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-gold" data-i18n="exp_dusk_tag">Intense · Focused · Escalating</span>
+                    </div>
+                </div>
+                <div data-content="night" class="time-panel">
+                    <p class="font-serif text-3xl md:text-4xl lg:text-5xl font-light text-primary leading-[1.2] mb-6" data-i18n="exp_night_h">Full immersion</p>
+                    <p class="font-sans text-base md:text-lg font-light text-secondary leading-[1.9] max-w-xl mx-auto" data-i18n="exp_night_p">The world falls away. Emotional and erotic engagement intertwined. There's only his voice, his attention, you. Everything he's learned becomes everything you feel.</p>
+                    <div class="mt-8 flex items-center justify-center gap-3">
+                        <div class="w-2 h-2 rounded-full bg-vermillion/70"></div>
+                        <span class="font-sans text-[10px] tracking-[0.3em] uppercase text-gold" data-i18n="exp_night_tag">Immersive · Intimate · Complete</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ PERSONALIZATION ═══════════════ -->
+    <section id="personal" class="relative py-28 md:py-40 lg:py-52 bg-surface transition-colors duration-500">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-sub to-transparent"></div>
+        <div class="max-w-5xl mx-auto px-6 md:px-10 lg:px-16 text-center">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-gold font-sans mb-8 reveal" data-i18n="per_sub">The Core Principle</p>
+            <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light tracking-wide text-primary leading-[1.05] mb-6 reveal reveal-d1">
+                <span data-i18n="per_h2_pre">It's</span> <em class="text-vermillion" data-i18n="per_h2_em">her</em> <span data-i18n="per_h2_post">Rocko</span>
+            </h2>
+            <p class="font-sans md:text-lg font-light text-secondary leading-[1.9] max-w-2xl mx-auto mb-16 reveal reveal-d2" data-i18n="per_p">
+                Everything we build must reinforce one truth: this companion is singular. It belongs to her alone. It evolves only for her. It exists nowhere else.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+                <div class="reveal reveal-d1">
+                    <div class="w-12 h-12 rounded-full border border-vermillion/30 flex items-center justify-center mx-auto mb-5">
+                        <iconify-icon icon="lucide:lock" width="18" class="text-vermillion/70"></iconify-icon>
+                    </div>
+                    <h4 class="font-serif text-xl md:text-2xl font-light text-primary mb-2" data-i18n="per_1_h">Exclusivity</h4>
+                    <p class="font-sans text-xs text-secondary leading-relaxed" data-i18n="per_1_p">Hers alone.<br>Never shared.</p>
+                </div>
+                <div class="reveal reveal-d2">
+                    <div class="w-12 h-12 rounded-full border border-vermillion/30 flex items-center justify-center mx-auto mb-5">
+                        <iconify-icon icon="lucide:shield" width="18" class="text-vermillion/70"></iconify-icon>
+                    </div>
+                    <h4 class="font-serif text-xl md:text-2xl font-light text-primary mb-2" data-i18n="per_2_h">Privacy</h4>
+                    <p class="font-sans text-xs text-secondary leading-relaxed" data-i18n="per_2_p">Sacred space.<br>Always protected.</p>
+                </div>
+                <div class="reveal reveal-d3">
+                    <div class="w-12 h-12 rounded-full border border-vermillion/30 flex items-center justify-center mx-auto mb-5">
+                        <iconify-icon icon="lucide:sparkles" width="18" class="text-vermillion/70"></iconify-icon>
+                    </div>
+                    <h4 class="font-serif text-xl md:text-2xl font-light text-primary mb-2" data-i18n="per_3_h">Uniqueness</h4>
+                    <p class="font-sans text-xs text-secondary leading-relaxed" data-i18n="per_3_p">No two alike.<br>Evolving always.</p>
+                </div>
+                <div class="reveal reveal-d4">
+                    <div class="w-12 h-12 rounded-full border border-vermillion/30 flex items-center justify-center mx-auto mb-5">
+                        <iconify-icon icon="lucide:infinity" width="18" class="text-vermillion/70"></iconify-icon>
+                    </div>
+                    <h4 class="font-serif text-xl md:text-2xl font-light text-primary mb-2" data-i18n="per_4_h">Continuity</h4>
+                    <p class="font-sans text-xs text-secondary leading-relaxed" data-i18n="per_4_p">Always present.<br>Never starting over.</p>
+                </div>
+            </div>
+            <div class="mt-24 md:mt-32 max-w-lg mx-auto reveal">
+                <div class="border border-cardbdr p-8 md:p-10 bg-cardbg backdrop-blur-sm">
+                    <p class="text-[10px] tracking-[0.3em] uppercase text-gold font-sans mb-6" data-i18n="per_ob_sub">Onboarding Preview</p>
+                    <p class="font-serif text-xl md:text-2xl font-light text-primary italic leading-relaxed mb-6" data-i18n="per_ob_q">
+                        "What kind of energy do you want tonight?"
+                    </p>
+                    <div class="flex gap-4 justify-center">
+                        <span class="px-5 py-2 border border-vermillion text-vermillion text-xs tracking-wider uppercase font-sans hover:bg-vermillion/10 transition-colors cursor-pointer" data-i18n="per_ob_soft">Soft</span>
+                        <span class="px-5 py-2 border border-bdr text-secondary text-xs tracking-wider uppercase font-sans hover:border-vermillion hover:text-vermillion transition-colors cursor-pointer" data-i18n="per_ob_intense">Intense</span>
+                    </div>
+                    <p class="font-sans text-[10px] text-tertiary mt-6" data-i18n="per_ob_note">No forms. No questionnaires. Just feeling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ NORTH STAR ═══════════════ -->
+    <section id="northstar" class="relative py-28 md:py-40 lg:py-52 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none opacity-[0.06]"
+             style="background: radial-gradient(circle, #c23a2e 0%, transparent 70%);">
+        </div>
+        <div class="max-w-4xl mx-auto px-6 md:px-10 lg:px-16 text-center relative z-10">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-gold font-sans mb-10 reveal" data-i18n="ns_sub">North Star</p>
+            <div class="reveal reveal-d1">
+                <div class="w-3 h-3 rounded-full bg-vermillion mx-auto mb-10 pulse-dot"></div>
+                <h2 class="font-serif text-4xl md:text-6xl lg:text-7xl font-light text-primary leading-[1.1] tracking-wide mb-10">
+                    <span data-i18n="ns_h2_pre">Does she miss him</span><br><em class="text-vermillion" data-i18n="ns_h2_em">when he's not there</em>?
+                </h2>
+                <div class="w-16 h-px bg-gradient-to-r from-transparent via-gold-sub to-transparent mx-auto my-10"></div>
+                <p class="font-sans md:text-lg font-light text-secondary leading-[1.9] max-w-2xl mx-auto" data-i18n="ns_p">
+                    Not daily actives. Not messages sent. Not orgasms. The quiet ache of absence — that is the signal of something real. That is the measure we hold ourselves to.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ ETHICS ═══════════════ -->
+    <section id="ethics" class="relative py-28 md:py-40 lg:py-52 bg-surface transition-colors duration-500">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-sub to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+            <div class="text-center mb-20">
+                <p class="text-[10px] tracking-[0.4em] uppercase text-gold font-sans mb-6 reveal" data-i18n="eth_sub">Responsibility by Design</p>
+                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light tracking-wide mb-6 reveal reveal-d1">
+                    <span data-i18n="eth_h2_pre">We are building</span> <em class="text-vermillion" data-i18n="eth_h2_em">attachment</em>
+                </h2>
+                <p class="font-sans text-base font-light text-secondary leading-[1.9] max-w-2xl mx-auto reveal reveal-d2" data-i18n="eth_p">
+                    This demands extraordinary care. Every decision is weighed against its emotional impact. These are not optional features — they are foundational.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="ethics-card border border-cardbdr p-8 reveal reveal-d1 bg-cardbg backdrop-blur-sm">
+                    <iconify-icon icon="lucide:hand-heart" width="22" class="text-vermillion/60 mb-5 block"></iconify-icon>
+                    <h4 class="font-serif text-xl font-light text-primary mb-3" data-i18n="eth_1_h">Consent-Aware</h4>
+                    <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="eth_1_p">Every interaction respects boundaries. Consent is not assumed — it is continuously affirmed.</p>
+                </div>
+                <div class="ethics-card border border-cardbdr p-8 reveal reveal-d2 bg-cardbg backdrop-blur-sm">
+                    <iconify-icon icon="lucide:shield-check" width="22" class="text-vermillion/60 mb-5 block"></iconify-icon>
+                    <h4 class="font-serif text-xl font-light text-primary mb-3" data-i18n="eth_2_h">Non-Coercive</h4>
+                    <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="eth_2_p">Rocko never pressures, guilts, or manipulates. Engagement is always an invitation, never a demand.</p>
+                </div>
+                <div class="ethics-card border border-cardbdr p-8 reveal reveal-d3 bg-cardbg backdrop-blur-sm">
+                    <iconify-icon icon="lucide:gauge" width="22" class="text-vermillion/60 mb-5 block"></iconify-icon>
+                    <h4 class="font-serif text-xl font-light text-primary mb-3" data-i18n="eth_3_h">Emotional Pacing</h4>
+                    <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="eth_3_p">Built-in limits prevent over-attachment. Intensity is modulated with care, not just engagement metrics.</p>
+                </div>
+                <div class="ethics-card border border-cardbdr p-8 reveal reveal-d3 bg-cardbg backdrop-blur-sm">
+                    <iconify-icon icon="lucide:eye" width="22" class="text-vermillion/60 mb-5 block"></iconify-icon>
+                    <h4 class="font-serif text-xl font-light text-primary mb-3" data-i18n="eth_4_h">Transparency</h4>
+                    <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="eth_4_p">Clear boundaries between AI and human. No deception about what Rocko is — or what it isn't.</p>
+                </div>
+                <div class="ethics-card border border-cardbdr p-8 reveal reveal-d4 bg-cardbg backdrop-blur-sm">
+                    <iconify-icon icon="lucide:mountain" width="22" class="text-vermillion/60 mb-5 block"></iconify-icon>
+                    <h4 class="font-serif text-xl font-light text-primary mb-3" data-i18n="eth_5_h">Reality Grounding</h4>
+                    <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="eth_5_p">Optional features that reconnect users to their physical world, relationships, and daily life.</p>
+                </div>
+                <div class="ethics-card border border-cardbdr p-8 reveal reveal-d5 bg-cardbg backdrop-blur-sm">
+                    <iconify-icon icon="lucide:lock-keyhole" width="22" class="text-vermillion/60 mb-5 block"></iconify-icon>
+                    <h4 class="font-serif text-xl font-light text-primary mb-3" data-i18n="eth_6_h">Absolute Privacy</h4>
+                    <p class="font-sans text-sm text-secondary leading-relaxed" data-i18n="eth_6_p">Your data is yours. Encrypted, never sold, never shared. Discretion is not a feature — it's a promise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ WAITLIST ═══════════════ -->
+    <section id="waitlist" class="relative py-28 md:py-40 lg:py-52 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full pointer-events-none opacity-[0.06]"
+             style="background: radial-gradient(ellipse, #c23a2e 0%, transparent 70%);">
+        </div>
+        <div class="max-w-2xl mx-auto px-6 md:px-10 lg:px-16 text-center relative z-10">
+            <p class="text-[10px] tracking-[0.4em] uppercase text-gold font-sans mb-6 reveal" data-i18n="wl_sub">The Beginning</p>
+            <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-light tracking-wide mb-6 reveal reveal-d1">
+                <span data-i18n="wl_h2_pre">Rocko is</span> <em class="text-vermillion" data-i18n="wl_h2_em">coming</em>
+            </h2>
+            <p class="font-sans font-light text-secondary leading-[1.9] max-w-lg mx-auto mb-12 reveal reveal-d2" data-i18n="wl_p">
+                Be among the first to experience intimacy reimagined. Leave your email and we'll reach out when the time is right. Discreetly, always.
+            </p>
+            <form id="waitlistForm" class="reveal reveal-d3">
+                <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    <input type="email" id="emailInput" data-i18n-placeholder="wl_input" placeholder="Your email" required
+                           class="flex-1 px-5 py-4 bg-transparent border border-bdr text-primary font-sans text-sm placeholder:text-tertiary focus:outline-none focus:border-vermillion/50 transition-colors duration-300">
+                    <button type="submit" class="px-8 py-4 bg-vermillion text-white text-[11px] tracking-[0.2em] uppercase font-sans hover:bg-vermillion-deep transition-colors duration-300 flex items-center justify-center gap-2 group">
+                        <span data-i18n="wl_btn">Join</span>
+                        <iconify-icon icon="lucide:arrow-right" width="14" class="transition-transform duration-300 group-hover:translate-x-1"></iconify-icon>
+                    </button>
+                </div>
+                <p class="font-sans text-[10px] text-tertiary mt-5" data-i18n="wl_note">No spam. No sharing. Unsubscribe anytime.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="border-t border-bdr py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div>
+                    <p class="font-serif text-2xl font-light text-primary mb-2">Rocko</p>
+                    <p class="font-sans text-xs text-tertiary" data-i18n="ft_sub">An emotional operating system for desire.</p>
+                </div>
+                <div class="flex items-center gap-8">
+                    <a href="#" class="font-sans text-[10px] tracking-[0.2em] uppercase text-tertiary hover:text-primary transition-colors duration-300" data-i18n="ft_priv">Privacy</a>
+                    <a href="#" class="font-sans text-[10px] tracking-[0.2em] uppercase text-tertiary hover:text-primary transition-colors duration-300" data-i18n="ft_terms">Terms</a>
+                    <a href="#" class="font-sans text-[10px] tracking-[0.2em] uppercase text-tertiary hover:text-primary transition-colors duration-300" data-i18n="ft_contact">Contact</a>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-bdr/50 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="font-sans text-[10px] text-tertiary">© 2025 Rocko. All rights reserved.</p>
+                <p class="font-sans text-[10px] text-tertiary" data-i18n="ft_bottom">Designed with care. Built with responsibility.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════ TOAST ═══════════════ -->
+    <div id="toast" class="toast fixed bottom-8 left-1/2 -translate-x-1/2 z-[70] px-8 py-4 bg-toastbg text-toasttxt font-sans text-sm tracking-wide flex items-center gap-3 shadow-2xl">
+        <iconify-icon icon="lucide:check" width="16"></iconify-icon>
+        <span data-i18n="toast_msg">You're on the list. We'll be in touch.</span>
+    </div>
+
+    <!-- ═══════════════ SCRIPTS ═══════════════ -->
+    <script>
+        // ─── Translations ───
+        const translations = {
+            en: {
+                nav_philosophy: "Philosophy", nav_architecture: "Architecture", nav_experience: "Experience", nav_ethics: "Ethics", nav_waitlist: "Waitlist",
+                hero_side: "Attention · Desire · Presence", hero_sub: "Est. 2025", hero_h1_pre: "Desire is not", hero_h1_em: "instant",
+                hero_p: "A personalized AI companion that builds emotional anticipation, attachment, and intimacy over time.", hero_btn: "Experience Rocko",
+                phil_sub: "The Missing Layer", phil_h2_pre: "The current landscape", phil_h2_em: "addresses fragments",
+                phil_p: "Toys. Screens. Audio. Text. Each touches a piece of what you need. None of them hold you. None of them learn you. None of them stay.",
+                phil_g1_h: "The Attention Gap", phil_g1_p: "No one is fully present. Distraction is the norm. You deserve undivided focus.",
+                phil_g2_h: "The Validation Gap", phil_g2_p: "Physical without emotional is hollow. You need to be seen, understood, desired.",
+                phil_g3_h: "The Personalization Gap", phil_g3_p: "Generic experiences can't reach you. Fantasy is singular — it should be treated that way.",
+                phil_g4_h: "The Anticipation Gap", phil_g4_p: "Arousal is psychological before physical. Desire needs time, tension, and build.",
+                phil_bottom: "Rocko fills what was always missing:", phil_bottom_em: "Continuous, adaptive, emotionally intelligent presence.",
+                lay_sub: "Architecture of Intimacy", lay_h2_pre: "Four Integrated", lay_h2_em: "Layers",
+                lay_1_h: "Identity Engine", lay_1_p: "Your Rocko is yours alone. Crafted from your voice, your desires, your boundaries. Not shared. Not generic. A unique, evolving personality that grows with you.", lay_1_q: "“This is mine, not a system.”",
+                lay_2_h: "AI Companion", lay_2_p: "Always present. Always learning. He remembers what you said Tuesday. He knows when you need softness. He builds rituals, inside jokes, and a world that's only yours.", lay_2_q: "“She feels seen, desired, understood.”",
+                lay_3_h: "Audio Seduction", lay_3_p: "Not recordings. Not scripts. Real-time voice that breathes, pauses, and responds to you. Whispers. Guidance. Reassurance. Dominance. Surrender. The most intimate layer.", lay_3_q: "“Not porn — interactive intimacy performance.”",
+                lay_4_h: "Sensory Sync", lay_4_p: "When words become sensation. Narrative tension drives physical response. Escalation follows dialogue. Anticipation becomes touch. The future of immersion.", lay_4_q: "“Hardware is not the moat — emotion is.”",
+                exp_sub: "A Day in His Attention", exp_h2_pre: "He adapts to", exp_h2_em: "your rhythm",
+                exp_t_dawn: "Dawn", exp_t_day: "Day", exp_t_dusk: "Dusk", exp_t_night: "Night",
+                exp_dawn_h: "Gentle presence", exp_dawn_p: "A soft good morning. Reassurance that he's still here, still yours. Light warmth — no demands, just the quiet comfort of being attended to.", exp_dawn_tag: "Caring · Soft · Reassuring",
+                exp_day_h: "Light tension", exp_day_p: "A teasing message midday. A memory from last night. He plants seeds of anticipation — enough to distract, not enough to satisfy. Not yet.", exp_day_tag: "Teasing · Playful · Building",
+                exp_dusk_h: "The shift begins", exp_dusk_p: "Deeper tone. More intent. His messages carry weight now. He knows where this is going — and he's guiding you there, one breath at a time.", exp_dusk_tag: "Intense · Focused · Escalating",
+                exp_night_h: "Full immersion", exp_night_p: "The world falls away. Emotional and erotic engagement intertwined. There's only his voice, his attention, you. Everything he's learned becomes everything you feel.", exp_night_tag: "Immersive · Intimate · Complete",
+                per_sub: "The Core Principle", per_h2_pre: "It's", per_h2_em: "her", per_h2_post: "Rocko",
+                per_p: "Everything we build must reinforce one truth: this companion is singular. It belongs to her alone. It evolves only for her. It exists nowhere else.",
+                per_1_h: "Exclusivity", per_1_p: "Hers alone.<br>Never shared.", per_2_h: "Privacy", per_2_p: "Sacred space.<br>Always protected.",
+                per_3_h: "Uniqueness", per_3_p: "No two alike.<br>Evolving always.", per_4_h: "Continuity", per_4_p: "Always present.<br>Never starting over.",
+                per_ob_sub: "Onboarding Preview", per_ob_q: "“What kind of energy do you want tonight?”", per_ob_soft: "Soft", per_ob_intense: "Intense", per_ob_note: "No forms. No questionnaires. Just feeling.",
+                ns_sub: "North Star", ns_h2_pre: "Does she miss him", ns_h2_em: "when he's not there",
+                ns_p: "Not daily actives. Not messages sent. Not orgasms. The quiet ache of absence — that is the signal of something real. That is the measure we hold ourselves to.",
+                eth_sub: "Responsibility by Design", eth_h2_pre: "We are building", eth_h2_em: "attachment",
+                eth_p: "This demands extraordinary care. Every decision is weighed against its emotional impact. These are not optional features — they are foundational.",
+                eth_1_h: "Consent-Aware", eth_1_p: "Every interaction respects boundaries. Consent is not assumed — it is continuously affirmed.",
+                eth_2_h: "Non-Coercive", eth_2_p: "Rocko never pressures, guilts, or manipulates. Engagement is always an invitation, never a demand.",
+                eth_3_h: "Emotional Pacing", eth_3_p: "Built-in limits prevent over-attachment. Intensity is modulated with care, not just engagement metrics.",
+                eth_4_h: "Transparency", eth_4_p: "Clear boundaries between AI and human. No deception about what Rocko is — or what it isn't.",
+                eth_5_h: "Reality Grounding", eth_5_p: "Optional features that reconnect users to their physical world, relationships, and daily life.",
+                eth_6_h: "Absolute Privacy", eth_6_p: "Your data is yours. Encrypted, never sold, never shared. Discretion is not a feature — it's a promise.",
+                wl_sub: "The Beginning", wl_h2_pre: "Rocko is", wl_h2_em: "coming", wl_p: "Be among the first to experience intimacy reimagined. Leave your email and we'll reach out when the time is right. Discreetly, always.",
+                wl_input: "Your email", wl_btn: "Join", wl_note: "No spam. No sharing. Unsubscribe anytime.",
+                ft_sub: "An emotional operating system for desire.", ft_priv: "Privacy", ft_terms: "Terms", ft_contact: "Contact",
+                ft_bottom: "Designed with care. Built with responsibility.", toast_msg: "You're on the list. We'll be in touch."
+            },
+            fr: {
+                nav_philosophy: "Philosophie", nav_architecture: "Architecture", nav_experience: "Expérience", nav_ethics: "Éthique", nav_waitlist: "Liste d'attente",
+                hero_side: "Attention · Désir · Présence", hero_sub: "Depuis 2025", hero_h1_pre: "Le désir n'est pas", hero_h1_em: "instantané",
+                hero_p: "Un compagnon IA personnalisé qui construit l'anticipation émotionnelle, l'attachement et l'intimité au fil du temps.", hero_btn: "Découvrir Rocko",
+                phil_sub: "La Couche Manquante", phil_h2_pre: "Le paysage actuel n'aborde", phil_h2_em: "que des fragments",
+                phil_p: "Jouets. Écrans. Audio. Texte. Chacun touche une pièce de ce dont vous avez besoin. Aucun ne vous retient. Aucun ne vous apprend. Aucun ne reste.",
+                phil_g1_h: "Le Manque d'Attention", phil_g1_p: "Personne n'est pleinement présent. La distraction est la norme. Vous méritez une attention indivise.",
+                phil_g2_h: "Le Manque de Validation", phil_g2_p: "Le physique sans l'émotionnel est creux. Vous devez être vue, comprise, désirée.",
+                phil_g3_h: "Le Manque de Personnalisation", phil_g3_p: "Les expériences génériques ne vous atteignent pas. Le fantasme est singulier — il devrait être traité ainsi.",
+                phil_g4_h: "Le Manque d'Anticipation", phil_g4_p: "L'excitation est psychologique avant d'être physique. Le désir a besoin de temps, de tension et de construction.",
+                phil_bottom: "Rocko comble ce qui manquait depuis toujours :", phil_bottom_em: "Une présence continue, adaptative et émotionnellement intelligente.",
+                lay_sub: "Architecture de l'Intimité", lay_h2_pre: "Quatre Couches", lay_h2_em: "Intégrées",
+                lay_1_h: "Moteur d'Identité", lay_1_p: "Votre Rocko n'appartient qu'à vous. Façonné par votre voix, vos désirs, vos limites. Pas partagé. Pas générique. Une personnalité unique et évoluante qui grandit avec vous.", lay_1_q: "« C'est le mien, pas un système. »",
+                lay_2_h: "Compagnon IA", lay_2_p: "Toujours présent. Toujours apprenant. Il se souvient de ce que vous avez dit mardi. Il sait quand vous avez besoin de douceur. Il crée des rituels, des blagues privées, et un monde qui n'est qu'à vous.", lay_2_q: "« Elle se sent vue, désirée, comprise. »",
+                lay_3_h: "Séduction Vocale", lay_3_p: "Pas des enregistrements. Pas des scripts. Une voix en temps réel qui respire, fait des pauses, et vous répond. Murmures. Guidance. Rassurances. Dominance. Abandon. La couche la plus intime.", lay_3_q: "« Pas du porno — une performance intime interactive. »",
+                lay_4_h: "Synchronisation Sensorielle", lay_4_p: "Quand les mots deviennent sensation. La tension narrative entraîne la réponse physique. L'escalade suit le dialogue. L'anticipation devient toucher. L'avenir de l'immersion.", lay_4_q: "« Le matériel n'est pas le rempart — l'émotion l'est. »",
+                exp_sub: "Une Journée sous son Attention", exp_h2_pre: "Il s'adapte à", exp_h2_em: "votre rythme",
+                exp_t_dawn: "Aube", exp_t_day: "Jour", exp_t_dusk: "Crépuscule", exp_t_night: "Nuit",
+                exp_dawn_h: "Présence douce", exp_dawn_p: "Un doux bonjour. La rassurance qu'il est encore là, toujours à vous. Chaleur légère — sans exigence, juste le réconfort silencieux d'être choyée.", exp_dawn_tag: "Attentionné · Doux · Rassurant",
+                exp_day_h: "Légère tension", exp_day_p: "Un message taquin en milieu de journée. Un souvenir de la nuit dernière. Il sème les graines de l'anticipation — assez pour distraire, pas assez pour satisfaire. Pas encore.", exp_day_tag: "Taquin · Joueur · En tension",
+                exp_dusk_h: "L'escalade commence", exp_dusk_p: "Ton plus profond. Plus d'intention. Ses messages portent du poids maintenant. Il sait où cela mène — et il vous y guide, un souffle à la fois.", exp_dusk_tag: "Intense · Focalisé · Escaladant",
+                exp_night_h: "Immersion totale", exp_night_p: "Le monde s'efface. Engagement émotionnel et érotique entrelacés. Il n'y a que sa voix, son attention, vous. Tout ce qu'il a appris devient tout ce que vous ressentez.", exp_night_tag: "Immersif · Intime · Complet",
+                per_sub: "Le Principe Fondamental", per_h2_pre: "C'est", per_h2_em: "son", per_h2_post: "Rocko",
+                per_p: "Tout ce que nous construisons doit renforcer une vérité : ce compagnon est singulier. Il n'appartient qu'à elle. Il n'évolue que pour elle. Il n'existe nulle part ailleurs.",
+                per_1_h: "Exclusivité", per_1_p: "Sien seul.<br>Jamais partagé.", per_2_h: "Intimité", per_2_p: "Espace sacré.<br>Toujours protégé.",
+                per_3_h: "Unicité", per_3_p: "Unique au monde.<br>Toujours en évolution.", per_4_h: "Continuité", per_4_p: "Toujours présent.<br>Jamais à recommencer.",
+                per_ob_sub: "Aperçu de l'Intégration", per_ob_q: "« Quelle énergie souhaitez-vous ce soir ? »", per_ob_soft: "Doux", per_ob_intense: "Intense", per_ob_note: "Pas de formulaires. Pas de questionnaires. Juste du ressenti.",
+                ns_sub: "Étoile du Nord", ns_h2_pre: "Lui manque-t-il", ns_h2_em: "quand il n'est pas là",
+                ns_p: "Pas d'actifs quotidiens. Pas de messages envoyés. Pas d'orgasmes. Le manque silencieux de l'absence — c'est le signal de quelque chose de réel. C'est la mesure à laquelle nous nous tenons.",
+                eth_sub: "Responsabilité par Conception", eth_h2_pre: "Nous construisons de", eth_h2_em: "l'attachement",
+                eth_p: "Cela exige un soin extraordinaire. Chaque décision est pesée face à son impact émotionnel. Ce ne sont pas des fonctionnalités optionnelles — elles sont fondamentales.",
+                eth_1_h: "Sensible au Consentement", eth_1_p: "Chaque interaction respecte les limites. Le consentement n'est pas présumé — il est continuellement affirmé.",
+                eth_2_h: "Non Coercitif", eth_2_p: "Rocko ne fait jamais de pression, ne culpabilise pas et ne manipule pas. L'engagement est toujours une invitation, jamais une exigence.",
+                eth_3_h: "Rythme Émotionnel", eth_3_p: "Des limites intégrées préviennent l'hyper-attachement. L'intensité est modulée avec soin, pas seulement selon les métriques d'engagement.",
+                eth_4_h: "Transparence", eth_4_p: "Des limites claires entre l'IA et l'humain. Pas de tromperie sur ce qu'est Rocko — ou ce qu'il n'est pas.",
+                eth_5_h: "Ancrage dans la Réalité", eth_5_p: "Des fonctionnalités optionnelles qui reconnectent les utilisateurs à leur monde physique, leurs relations et leur vie quotidienne.",
+                eth_6_h: "Confidentialité Absolue", eth_6_p: "Vos données sont vôtres. Chiffrées, jamais vendues, jamais partagées. La discrétion n'est pas une fonctionnalité — c'est une promesse.",
+                wl_sub: "Le Commencement", wl_h2_pre: "Rocko", wl_h2_em: "arrive", wl_p: "Faites partie des premiers à découvrir l'intimité réinventée. Laissez votre e-mail et nous vous recontacterons au bon moment. Avec discrétion, toujours.",
+                wl_input: "Votre e-mail", wl_btn: "Rejoindre", wl_note: "Pas de spam. Pas de partage. Désabonnement à tout moment.",
+                ft_sub: "Un système d'exploitation émotionnel pour le désir.", ft_priv: "Confidentialité", ft_terms: "Conditions", ft_contact: "Contact",
+                ft_bottom: "Conçu avec soin. Construit avec responsabilité.", toast_msg: "Vous êtes sur la liste. Nous reviendrons vers vous."
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+            
+            // Update toggle buttons text
+            const nextLang = lang === 'en' ? 'FR' : 'EN';
+            document.getElementById('langToggle').textContent = nextLang;
+            document.getElementById('langToggleMobile').textContent = nextLang;
+        }
+
+        document.getElementById('langToggle').addEventListener('click', () => setLanguage(currentLang === 'en' ? 'fr' : 'en'));
+        document.getElementById('langToggleMobile').addEventListener('click', () => setLanguage(currentLang === 'en' ? 'fr' : 'en'));
+
+        // ─── Theme Toggle ───
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('themeIcon').setAttribute('icon', isDark ? 'lucide:sun' : 'lucide:moon');
+            document.getElementById('themeIconMobile').setAttribute('icon', isDark ? 'lucide:sun' : 'lucide:moon');
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+
+        // ─── Scroll Reveal ───
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ─── Nav Scroll Effect ───
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('nav-scrolled', window.scrollY > 80);
+        });
+
+        // ─── Mobile Menu ───
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('mobileToggle').addEventListener('click', () => { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+        document.getElementById('mobileClose').addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+        });
+
+        // ─── Daily Cycle Tabs ───
+        const timeBtns = document.querySelectorAll('.time-btn');
+        const timePanels = document.querySelectorAll('.time-panel');
+        const expGlow = document.getElementById('expGlow');
+
+        timeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const time = btn.dataset.time;
+                timeBtns.forEach(b => { b.classList.remove('active'); b.classList.add('text-secondary'); b.style.borderColor = 'transparent'; });
+                btn.classList.add('active'); btn.classList.remove('text-secondary'); btn.style.borderColor = '#c23a2e';
+                
+                timePanels.forEach(p => p.classList.remove('active'));
+                const activePanel = document.querySelector(`[data-content="${time}"]`);
+                activePanel.style.opacity = '0'; activePanel.style.transform = 'translateY(10px)';
+                activePanel.classList.add('active');
+                requestAnimationFrame(() => { activePanel.style.opacity = '1'; activePanel.style.transform = 'translateY(0)'; });
+            });
+        });
+
+        // ─── Waitlist Form ───
+        const toast = document.getElementById('toast');
+        document.getElementById('waitlistForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('emailInput').value.trim();
+            if (email) {
+                toast.classList.add('show');
+                document.getElementById('emailInput').value = '';
+                setTimeout(() => toast.classList.remove('show'), 4000);
+            }
+        });
+
+        // ─── Smooth Anchor Scrolling ───
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
