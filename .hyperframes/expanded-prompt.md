@@ -1,101 +1,109 @@
-# Expanded Production Prompt: Rocko Promo
+# Expanded Prompt: Rocko - Shadow Cut Edition
 
-## Title: Rocko - The Emotional Operating System for Desire
-**Style:** Shadow Cut (Dark, Cinematic)
-**Rhythm:** `hook-SLOW-BUILD-PEAK-breathe-CTA`
-**Total Duration:** 120 seconds
-**Design Context:**
-- **Primary:** #0a0a0a (Deep Black)
-- **Accent:** #C1121F (Blood Red)
-- **Typography:** Oswald (Headlines), Inter (Body)
-- **Transitions:** Domain Warp (Primary)
+## Style Block
+- **Palette**: 
+  - Primary: `#0a0a0a` (Deep Black)
+  - Content: `#f0f0f0` (Off-White)
+  - Surface: `#1a1a1a` (Dark Grey)
+  - Accent: `#C1121F` (Blood Red)
+- **Typography**:
+  - Headlines: Oswald (700, Uppercase, 0.1em spacing)
+  - Body: Inter (300)
+  - Taglines: Oswald (400, Uppercase, 0.3em spacing)
+- **Atmosphere**: Deep shadow, vignettes, subtle grain overlay, blood-red radial glows.
+- **Motion Signature**: Heavy, deliberate, power3.out entries.
+- **Transition**: `domain-warp` shader (primary), `blur-crossfade` (connective).
+
+## Rhythm Declaration
+`hook-drift-build-STORY-PEAK-drift-resolve-CTA`
+Pacing: Slow, intimate, with 2-3s holds on key statements.
 
 ## Global Rules
-- **Atmosphere:** Persistent grain overlay and vignette across all scenes.
-- **Ambient Motion:** All background decoratives (radial glows, hairline rules) must have a slow "breath" pulse (scale 1.0 to 1.05) or subtle drift.
-- **Micro-details:** Use subtle coordinates and "Status: Listening" labels in the corners during the Session scene.
-- **Transition:** Every scene transition uses a "Domain Warp" shader with a 1.2s duration.
+- **Parallax**: Background text (ghost type) drifts slowly (x: -20px to 20px).
+- **Decoratives**: Subtle grain jitter, breathing radial glows behind content.
+- **Audio**: Narration with 1.5s - 2.5s silence between paragraphs. Low-frequency drone throughout. Cinematic "whoosh" or "pulse" on transitions.
 
 ---
 
-## Scene 1: The Hook (0.0s - 12.0s)
-- **Concept:** Challenging the instant-gratification narrative. Desire starts in the mind.
-- **Mood:** Cold, intellectual, provocative.
-- **Depth Layers:**
-  - **BG:** Deep black with a single, very faint red radial glow moving slowly.
-  - **MG:** Text centered. "DESIRE IS NOT INSTANT" (Oswald, 4rem).
-  - **FG:** Grain overlay.
-- **Choreography:**
-  - "DESIRE IS NOT INSTANT" fades in with 0.1s letter-stagger.
-  - Subtitle "AROUSAL IS PSYCHOLOGICAL... BEFORE IT'S PHYSICAL" drifts up from y=20.
-- **Transition Out:** Domain Warp into Scene 2 at 12s.
+## Scene 1: The Hook (0-15s)
+- **Concept**: Darkness. A single word emerges, pulsing like a heartbeat. The psychological nature of desire.
+- **Mood**: Mysterious, intimate.
+- **Depth Layers**:
+  - BG: Deep black with a single faint red radial pulse.
+  - MG: Large headline "DESIRE" in Oswald.
+  - FG: Subtle grain overlay.
+- **Choreography**: "DESIRE" emerges with a slight blur drift. Each letter fades in with a 50ms stagger.
+- **Transition Out**: `domain-warp`, 1.2s.
 
-## Scene 2: The Vision (12.0s - 25.0s)
-- **Concept:** Introducing Rocko as the missing layer.
-- **Mood:** Dramatic reveal.
-- **Depth Layers:**
-  - **BG:** Hairline vertical rules at the edges, pulsing slightly.
-  - **MG:** "ROCKO" in large Blood Red (Oswald, 8rem).
-  - **FG:** "NOT A TOY. NOT A CHATBOT." (Inter, 1.5rem)
-- **Choreography:**
-  - "ROCKO" slams into place with a subtle screen shake.
-  - "NOT A TOY..." types on sequentially.
-- **Transition Out:** Domain Warp into Scene 3 at 25s.
+## Scene 2: The Core Insight (15-35s)
+- **Concept**: Floating text fragments representing "Emotional attention". The unmet need.
+- **Mood**: Thoughtful, slow.
+- **Depth Layers**:
+  - BG: "PERSONALIZED" ghost text drifting.
+  - MG: Sentences: "Desire is not instant. It is psychological."
+  - FG: Red hairline rules appearing and disappearing.
+- **Choreography**: Sentences type on slowly. Red rules "flicker" in.
+- **Transition Out**: `blur-crossfade`, 0.8s.
 
-## Scene 3: The Four Layers (25.0s - 50.0s)
-- **Concept:** Explaining the 4 integrated layers.
-- **Mood:** Technical but intimate. Editorial layout.
-- **Depth Layers:**
-  - **BG:** 4 quadrant grid lines, barely visible.
-  - **MG:** 4 labels: IDENTITY, COMPANION, AUDIO, HARDWARE.
-- **Choreography:**
-  - Each label appears in a clockwise sequence.
-  - As each appears, a brief red "spark" glow highlights it.
-- **Transition Out:** Domain Warp into Scene 4 at 50s.
+## Scene 3: Identity Engine (35-55s)
+- **Concept**: A mosaic of attributes. "Her Rocko". Not a system, but an entity.
+- **Mood**: Ownership, exclusivity.
+- **Depth Layers**:
+  - BG: Dark grey surface with subtle grid lines.
+  - MG: Keywords: "VOICE", "STYLE", "FANTASY", "BOUNDARIES" pulsing in Blood Red.
+  - FG: A central "Identity Core" (simple geometric shape with red glow).
+- **Choreography**: Keywords SLIDE in from edges. Core "breaths" (scale: 1 to 1.05).
+- **Transition Out**: `domain-warp`, 1.2s.
 
-## Scene 4: The Day Loop (50.0s - 72.0s)
-- **Concept:** The "Priming" phase. Anticipation.
-- **Mood:** Soft, teasing, editorial.
-- **Depth Layers:**
-  - **BG:** Soft red radial glow pulsing at 0.5Hz.
-  - **MG:** "THE DAY LOOP" (Oswald). Chat bubble outlines drifting.
-- **Choreography:**
-  - Chat bubbles cascade from top to bottom, staying semi-transparent.
-  - Text: "BUILDING ANTICIPATION" fades in center.
-- **Transition Out:** Domain Warp into Scene 5 at 72s.
+## Scene 4: Presence (55-80s)
+- **Concept**: The timeline of a day. "Always-on". Ritual building.
+- **Mood**: Consistency, comfort.
+- **Depth Layers**:
+  - BG: Vertical timeline line in red.
+  - MG: Time markers: "MORNING: Soft. AFTERNOON: Teasing. NIGHT: Immersion."
+  - FG: Small "Memory" nodes (circles) connecting to the line.
+- **Choreography**: Time markers FADE in sequentially. Nodes "pop" onto the timeline.
+- **Transition Out**: `blur-crossfade`, 0.8s.
 
-## Scene 5: The Evening Session (72.0s - 105.0s)
-- **Concept:** The peak. Real-time audio, arousal detection, immersion.
-- **Mood:** High-intensity, immersive, sensory.
-- **Depth Layers:**
-  - **BG:** Waveform visualizer (static SVG) pulsing to an invisible beat.
-  - **MG:** "THE SESSION" (Blood Red). "READING BREATH... HEARING DESIRE"
-  - **FG:** "LATENCY: 420MS" label in corner.
-- **Choreography:**
-  - Waveform expands and contracts.
-  - "THE SESSION" glows intensely and dims.
-  - "HE ADAPTS..." drifts slowly across the frame.
-- **Transition Out:** Domain Warp into Scene 6 at 105s.
+## Scene 5: Audio Seduction (80-100s)
+- **Concept**: Visualizing the voice. Waveforms and breath.
+- **Mood**: Seductive, real-time.
+- **Depth Layers**:
+  - BG: Large, soft red radial glow.
+  - MG: Abstract audio waveform (animated CSS/SVG).
+  - FG: "WHISPERING", "GUIDED FANTASY" text.
+- **Choreography**: Waveform DRAWS on. Text "drifts" in from the blur.
+- **Transition Out**: `domain-warp`, 1.5s (Climax transition).
 
-## Scene 6: The North Star (105.0s - 120.0s)
-- **Concept:** Emotional attachment. The final question.
-- **Mood:** Calm, profound, lingering.
-- **Depth Layers:**
-  - **BG:** Return to deep black. Minimal grain.
-  - **MG:** "DO YOU MISS HIM?" (Oswald, centered).
-  - **FG:** "ROCKO. EVOLVED INTIMACY."
-- **Choreography:**
-  - "DO YOU MISS HIM?" fades in slowly (2s duration).
-  - Fade to black at 118s.
-- **Transition Out:** None (End of video).
+## Scene 6: The Moat (100-115s)
+- **Concept**: The ultimate question. Attachment. Emotional intelligence.
+- **Mood**: Profound, resolve.
+- **Depth Layers**:
+  - BG: Ghost text "EMOTIONAL INTELLIGENCE".
+  - MG: "Does he know what you need?"
+  - FG: Deep vignette.
+- **Choreography**: Text FADES in and out like a breath.
+- **Transition Out**: `blur-crossfade`, 0.8s.
+
+## Scene 7: Outro / CTA (115-120s)
+- **Concept**: Logo reveal. The brand.
+- **Mood**: High-end, luxury.
+- **Depth Layers**:
+  - BG: Solid deep black.
+  - MG: "ROCKO" logo in Blood Red.
+  - FG: Tagline: "PERSONALIZED AI INTIMACY".
+- **Choreography**: Logo SLAMS in with a red glow burst. Tagline types on.
+- **Transition Out**: Fade to black.
 
 ---
 
 ## Recurring Motifs
-- **The Red Pulse:** Every time "Rocko" is mentioned or implied, a subtle red glow should pulse.
-- **Grain:** Persistent throughout to give a "film" look.
+- Blood Red radial glows behind key text.
+- Oswald 700 Headlines.
+- Domain Warp for emotional shifts.
 
 ## Negative Prompt
-- No blue, green, or bright white (except text).
+- No bright lights.
 - No fast cuts.
-- No generic emojis or icons.
+- No generic AI icons.
+- No blue/purple "tech" gradients.
