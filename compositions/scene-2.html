@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rocko - Scene 2: The Core Insight</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .body-text {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div data-composition-id="scene-2" data-width="1920" data-height="1080">
+    <div class="grain-overlay"></div>
+    <div class="vignette"></div>
+    <div class="ghost-text" id="ghost">Personalized</div>
+    
+    <div class="scene-content" style="align-items: flex-start; padding-left: 200px;">
+      <div class="body-text" id="line1">Desire is not instant.</div>
+      <div class="body-text" id="line2">It is <span class="accent-text">psychological</span>.</div>
+      <div class="body-text" id="line3" style="margin-top: 40px; font-size: 24px;">Built in the spaces between words.</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      
+      const duration = 20;
+
+      // Ghost drift
+      tl.fromTo("#ghost", 
+        { x: -100, y: 100 },
+        { x: 100, y: 150, duration: duration, ease: "none" },
+        0
+      );
+
+      // Line entrances
+      tl.from("#line1", { x: -50, opacity: 0, duration: 1, ease: "power3.out" }, 1);
+      tl.from("#line2", { x: -50, opacity: 0, duration: 1, ease: "power3.out" }, 2.5);
+      tl.from("#line3", { y: 20, opacity: 0, duration: 1, ease: "power2.out" }, 4);
+
+      window.__timelines["scene-2"] = tl;
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rocko - Scene 4: Presence</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .timeline-container {
+      position: relative;
+      height: 600px;
+      width: 4px;
+      background: rgba(240, 240, 240, 0.1);
+    }
+    .timeline-progress {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      background: var(--accent);
+      height: 0%;
+    }
+    .marker {
+      position: absolute;
+      left: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      opacity: 0;
+    }
+    .marker-dot {
+      position: absolute;
+      left: -46px;
+      width: 12px;
+      height: 12px;
+      background: var(--on-primary);
+      border-radius: 50%;
+      top: 12px;
+    }
+    .marker-time {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .marker-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 42px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div data-composition-id="scene-4" data-width="1920" data-height="1080">
+    <div class="grain-overlay"></div>
+    <div class="vignette"></div>
+    
+    <div class="scene-content" style="flex-direction: row; gap: 100px; justify-content: center;">
+      <div class="timeline-container">
+        <div class="timeline-progress" id="progress"></div>
+        <div class="marker" style="top: 10%;" id="m1">
+          <div class="marker-dot"></div>
+          <div class="marker-time">Morning</div>
+          <div class="marker-label">Soft. Reassuring.</div>
+        </div>
+        <div class="marker" style="top: 45%;" id="m2">
+          <div class="marker-dot"></div>
+          <div class="marker-time">Afternoon</div>
+          <div class="marker-label">The Tension Builds.</div>
+        </div>
+        <div class="marker" style="top: 80%;" id="m3">
+          <div class="marker-dot"></div>
+          <div class="marker-time">Night</div>
+          <div class="marker-label">Full Immersion.</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      
+      const duration = 25;
+
+      tl.to("#progress", { height: "100%", duration: 15, ease: "none" }, 2);
+      
+      tl.to("#m1", { opacity: 1, x: 20, duration: 0.8 }, 3);
+      tl.to("#m2", { opacity: 1, x: 20, duration: 0.8 }, 8);
+      tl.to("#m3", { opacity: 1, x: 20, duration: 0.8 }, 13);
+
+      window.__timelines["scene-4"] = tl;
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rocko - Scene 3: Identity Engine</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .core {
+      width: 200px;
+      height: 200px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .core-inner {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 30px var(--accent);
+    }
+    .keyword {
+      position: absolute;
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div data-composition-id="scene-3" data-width="1920" data-height="1080">
+    <div class="grain-overlay"></div>
+    <div class="vignette"></div>
+    
+    <div class="scene-content">
+      <div class="core" id="core" data-layout-allow-overflow>
+        <div class="core-inner" id="core-inner"></div>
+        <div class="keyword" style="top: -60px;">VOICE</div>
+        <div class="keyword" style="right: -100px;">STYLE</div>
+        <div class="keyword" style="bottom: -60px;">FANTASY</div>
+        <div class="keyword" style="left: -140px;">BOUNDARIES</div>
+      </div>
+      <div class="subheadline" id="tagline" style="margin-top: 100px;">Her Rocko</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      
+      const duration = 20;
+
+      // Core breath
+      tl.to("#core-inner", {
+        scale: 1.5,
+        opacity: 0.8,
+        duration: 2,
+        repeat: Math.floor(duration / 2) - 1,
+        yoyo: true,
+        ease: "sine.inOut"
+      }, 0);
+
+      // Entrances
+      tl.from("#core", { scale: 0, opacity: 0, rotation: -45, duration: 1.5, ease: "back.out(1.7)" }, 0.5);
+      tl.from(".keyword", { 
+        opacity: 0, 
+        scale: 0.5, 
+        stagger: 0.3, 
+        duration: 1, 
+        ease: "power2.out" 
+      }, 1.5);
+      tl.from("#tagline", { y: 30, opacity: 0, duration: 1, ease: "power3.out" }, 3);
+
+      window.__timelines["scene-3"] = tl;
+    </script>
+  </div>
+</body>
+</html>

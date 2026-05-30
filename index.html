@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rocko - Promo</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    #scene-1-host { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="122">
+    
+    <!-- Audio tracks -->
+    <audio id="bg-drone" src="sfx/drone.mp3" data-start="0" data-track-index="10" data-volume="0.3"></audio>
+    <audio id="narration" src="audio/narration.wav" data-start="2" data-track-index="11" data-volume="1"></audio>
+    
+    <!-- SFX Transition cues -->
+    <audio id="whoosh-1" class="sfx-whoosh" src="sfx/whoosh.mp3" data-start="14.5" data-duration="2" data-track-index="12" data-volume="0.6"></audio>
+    <audio id="whoosh-2" class="sfx-whoosh" src="sfx/whoosh.mp3" data-start="34.5" data-duration="2" data-track-index="12" data-volume="0.6"></audio>
+    <audio id="whoosh-3" class="sfx-whoosh" src="sfx/whoosh.mp3" data-start="54.5" data-duration="2" data-track-index="12" data-volume="0.6"></audio>
+    <audio id="whoosh-4" class="sfx-whoosh" src="sfx/whoosh.mp3" data-start="79.5" data-duration="2" data-track-index="12" data-volume="0.6"></audio>
+    <audio id="whoosh-5" class="sfx-whoosh" src="sfx/whoosh.mp3" data-start="99.5" data-duration="2" data-track-index="12" data-volume="0.6"></audio>
+    <audio id="whoosh-6" class="sfx-whoosh" src="sfx/whoosh.mp3" data-start="114.5" data-duration="2" data-track-index="12" data-volume="0.6"></audio>
+    
+    <audio id="impact-1" class="sfx-impact" src="sfx/impact.mp3" data-start="15.2" data-duration="1" data-track-index="13" data-volume="0.8"></audio>
+    <audio id="impact-2" class="sfx-impact" src="sfx/impact.mp3" data-start="35.2" data-duration="1" data-track-index="13" data-volume="0.8"></audio>
+    <audio id="impact-3" class="sfx-impact" src="sfx/impact.mp3" data-start="55.2" data-duration="1" data-track-index="13" data-volume="0.8"></audio>
+    <audio id="impact-4" class="sfx-impact" src="sfx/impact.mp3" data-start="80.2" data-duration="1" data-track-index="13" data-volume="0.8"></audio>
+    <audio id="impact-5" class="sfx-impact" src="sfx/impact.mp3" data-start="100.2" data-duration="1" data-track-index="13" data-volume="0.8"></audio>
+    <audio id="impact-6" class="sfx-impact" src="sfx/impact.mp3" data-start="115.2" data-duration="1" data-track-index="13" data-volume="0.8"></audio>
+
+    <!-- Scenes -->
+    <div id="scene-1-host" class="scene" data-composition-id="scene-1" data-composition-src="compositions/scene-1.html" data-start="0" data-duration="15.2" data-track-index="1"></div>
+    <div id="scene-2-host" class="scene" data-composition-id="scene-2" data-composition-src="compositions/scene-2.html" data-start="15.2" data-duration="20" data-track-index="1"></div>
+    <div id="scene-3-host" class="scene" data-composition-id="scene-3" data-composition-src="compositions/scene-3.html" data-start="35.2" data-duration="20" data-track-index="1"></div>
+    <div id="scene-4-host" class="scene" data-composition-id="scene-4" data-composition-src="compositions/scene-4.html" data-start="55.2" data-duration="25" data-track-index="1"></div>
+    <div id="scene-5-host" class="scene" data-composition-id="scene-5" data-composition-src="compositions/scene-5.html" data-start="80.2" data-duration="20" data-track-index="1"></div>
+    <div id="scene-6-host" class="scene" data-composition-id="scene-6" data-composition-src="compositions/scene-6.html" data-start="100.2" data-duration="15" data-track-index="1"></div>
+    <div id="scene-7-host" class="scene" data-composition-id="scene-7" data-composition-src="compositions/scene-7.html" data-start="115.2" data-duration="6.8" data-track-index="1"></div>
+
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const scenes = [
+      { id: "#scene-1-host", start: 0 },
+      { id: "#scene-2-host", start: 15.2 },
+      { id: "#scene-3-host", start: 35.2 },
+      { id: "#scene-4-host", start: 55.2 },
+      { id: "#scene-5-host", start: 80.2 },
+      { id: "#scene-6-host", start: 100.2 },
+      { id: "#scene-7-host", start: 115.2 }
+    ];
+
+    // Transition orchestration (Blur Crossfade Calm)
+    scenes.forEach((scene, i) => {
+      if (i > 0) {
+        const prev = scenes[i-1];
+        const T = scene.start;
+        
+        // Outgoing
+        tl.to(prev.id, { 
+          filter: "blur(25px)", 
+          scale: 1.05, 
+          duration: 0.6, 
+          ease: "power1.in" 
+        }, T - 0.6);
+        tl.to(prev.id, { opacity: 0, duration: 0.4, ease: "power1.in" }, T - 0.4);
+        
+        // Incoming
+        tl.fromTo(scene.id,
+          { filter: "blur(25px)", scale: 0.95, opacity: 0 },
+          { filter: "blur(25px)", scale: 0.95, opacity: 1, duration: 0.3, ease: "power1.inOut" },
+          T - 0.3
+        );
+        tl.to(scene.id, { filter: "blur(0px)", scale: 1, duration: 0.6, ease: "power1.out" }, T);
+      }
+    });
+
+    window.__timelines["main"] = tl;
+  </script>
+</body>
+</html>
