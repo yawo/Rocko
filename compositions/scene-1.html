@@ -20,7 +20,7 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       
-      const duration = 15.2;
+      const duration = 7.5;
       
       // Heartbeat pulse
       tl.to("#heartbeat-glow", {
@@ -45,7 +45,7 @@
         tl.fromTo(span, 
           { opacity: 0, filter: "blur(20px)", y: 20 },
           { opacity: 1, filter: "blur(0px)", y: 0, duration: 1.2, ease: "power3.out" },
-          0.5 + (i * 0.1)
+          2.0 + (i * 0.1)
         );
       });
 

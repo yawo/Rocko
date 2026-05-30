@@ -79,13 +79,19 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       
-      const duration = 25;
+      const duration = 18.5;
 
-      tl.to("#progress", { height: "100%", duration: 15, ease: "none" }, 2);
+      // Progress bar should roughly follow the mentions
+      tl.to("#progress", { height: "100%", duration: 15, ease: "power1.inOut" }, 0.6);
       
-      tl.to("#m1", { opacity: 1, x: 20, duration: 0.8 }, 3);
-      tl.to("#m2", { opacity: 1, x: 20, duration: 0.8 }, 8);
-      tl.to("#m3", { opacity: 1, x: 20, duration: 0.8 }, 13);
+      // Morning at 51.58s -> 7.08s
+      tl.to("#m1", { opacity: 1, x: 20, duration: 1, ease: "power2.out" }, 7.08);
+      
+      // Afternoon at 54.3s -> 9.8s
+      tl.to("#m2", { opacity: 1, x: 20, duration: 1, ease: "power2.out" }, 9.8);
+      
+      // Night at 56.8s -> 12.3s
+      tl.to("#m3", { opacity: 1, x: 20, duration: 1, ease: "power2.out" }, 12.3);
 
       window.__timelines["scene-4"] = tl;
     </script>

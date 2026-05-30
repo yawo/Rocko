@@ -22,7 +22,7 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       
-      const duration = 10;
+      const duration = 8;
 
       tl.from("#pre", { y: 20, opacity: 0, duration: 0.8 }, 0.5);
       tl.from("#logo", { 
@@ -35,7 +35,7 @@
       tl.from("#tag", { y: -20, opacity: 0, duration: 1 }, 2);
 
       // Final fade out
-      tl.to("[data-composition-id]", { opacity: 0, duration: 2 }, 8);
+      tl.to("[data-composition-id]", { opacity: 0, duration: 2 }, 6);
 
       window.__timelines["scene-7"] = tl;
     </script>

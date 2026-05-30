@@ -38,14 +38,14 @@
     <div class="vignette"></div>
     
     <div class="scene-content">
+      <div class="subheadline" id="tagline" style="margin-bottom: 60px; opacity: 0;">Meet Rocko</div>
       <div class="core" id="core" data-layout-allow-overflow>
         <div class="core-inner" id="core-inner"></div>
-        <div class="keyword" style="top: -60px;">VOICE</div>
-        <div class="keyword" style="right: -100px;">STYLE</div>
-        <div class="keyword" style="bottom: -60px;">FANTASY</div>
-        <div class="keyword" style="left: -140px;">BOUNDARIES</div>
+        <div class="keyword" style="top: -60px;" id="kw1">VOICE</div>
+        <div class="keyword" style="right: -100px;" id="kw2">INTENSITY</div>
+        <div class="keyword" style="bottom: -60px;" id="kw3">STYLE</div>
+        <div class="keyword" style="left: -140px;" id="kw4">BOUNDARIES</div>
       </div>
-      <div class="subheadline" id="tagline" style="margin-top: 100px;">Her Rocko</div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
@@ -53,7 +53,7 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       
-      const duration = 20;
+      const duration = 22;
 
       // Core breath
       tl.to("#core-inner", {
@@ -65,16 +65,21 @@
         ease: "sine.inOut"
       }, 0);
 
-      // Entrances
-      tl.from("#core", { scale: 0, opacity: 0, rotation: -45, duration: 1.5, ease: "back.out(1.7)" }, 0.5);
-      tl.from(".keyword", { 
-        opacity: 0, 
-        scale: 0.5, 
-        stagger: 0.3, 
-        duration: 1, 
-        ease: "power2.out" 
-      }, 1.5);
-      tl.from("#tagline", { y: 30, opacity: 0, duration: 1, ease: "power3.out" }, 3);
+      // Meet Rocko at 28.66s -> 6.16s
+      tl.to("#tagline", { opacity: 1, y: -20, duration: 1.5, ease: "power2.out" }, 6.16);
+
+      // Identity Engine at 36.9s -> 14.4s
+      tl.from("#core", { scale: 0, opacity: 0, rotation: -45, duration: 1.5, ease: "back.out(1.7)" }, 14.4);
+      
+      // Keywords
+      // Voice at 37.19s -> 14.69s
+      tl.from("#kw1", { opacity: 0, scale: 0.5, duration: 0.8 }, 14.69);
+      // Intensity at 38.25s -> 15.75s
+      tl.from("#kw2", { opacity: 0, scale: 0.5, duration: 0.8 }, 15.75);
+      // Style (placeholder timing)
+      tl.from("#kw3", { opacity: 0, scale: 0.5, duration: 0.8 }, 16.1);
+      // Boundaries at 38.98s -> 16.48s
+      tl.from("#kw4", { opacity: 0, scale: 0.5, duration: 0.8 }, 16.48);
 
       window.__timelines["scene-3"] = tl;
     </script>

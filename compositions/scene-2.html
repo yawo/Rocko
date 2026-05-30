@@ -8,6 +8,12 @@
     .body-text {
       text-align: left;
       margin-bottom: 20px;
+      font-size: 48px;
+    }
+    .small-text {
+      font-size: 24px;
+      margin-top: 40px;
+      opacity: 0.8;
     }
   </style>
 </head>
@@ -15,12 +21,12 @@
   <div data-composition-id="scene-2" data-width="1920" data-height="1080">
     <div class="grain-overlay"></div>
     <div class="vignette"></div>
-    <div class="ghost-text" id="ghost">Personalized</div>
+    <div class="ghost-text" id="ghost">Psychological</div>
     
     <div class="scene-content" style="align-items: flex-start; padding-left: 200px;">
-      <div class="body-text" id="line1">Desire is not instant.</div>
-      <div class="body-text" id="line2">It is <span class="accent-text">psychological</span>.</div>
-      <div class="body-text" id="line3" style="margin-top: 40px; font-size: 24px;">Built in the spaces between words.</div>
+      <div class="body-text" id="line1">Desire is <span class="accent-text">psychological</span>.</div>
+      <div class="body-text" id="line2" class="small-text">Built in the spaces between words.</div>
+      <div class="body-text" id="line3" style="margin-top: 60px;">The illusion of <span class="accent-text">intimacy</span>.</div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
@@ -28,7 +34,7 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       
-      const duration = 20;
+      const duration = 15;
 
       // Ghost drift
       tl.fromTo("#ghost", 
@@ -37,10 +43,15 @@
         0
       );
 
-      // Line entrances
-      tl.from("#line1", { x: -50, opacity: 0, duration: 1, ease: "power3.out" }, 1);
-      tl.from("#line2", { x: -50, opacity: 0, duration: 1, ease: "power3.out" }, 2.5);
-      tl.from("#line3", { y: 20, opacity: 0, duration: 1, ease: "power2.out" }, 4);
+      // Line entrances (aligned to transcript + 2s offset, relative to 7.5s start)
+      // "Desire is psychological" at 7.94s -> 0.44s
+      tl.from("#line1", { x: -50, opacity: 0, duration: 1.2, ease: "power3.out" }, 0.44);
+      
+      // "Built in the spaces between words" at 9.66s -> 2.16s
+      tl.from("#line2", { x: -30, opacity: 0, duration: 1, ease: "power2.out" }, 2.16);
+      
+      // "illusion of intimacy" at 14.64s -> 7.14s
+      tl.from("#line3", { y: 20, opacity: 0, duration: 1.2, ease: "power3.out" }, 7.14);
 
       window.__timelines["scene-2"] = tl;
     </script>
